@@ -1,0 +1,14 @@
+<svg width="300" height="450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="posterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e293b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#posterGrad)" rx="15"/>
+  <rect x="15" y="15" width="270" height="420" fill="none" stroke="#ec4899" stroke-width="3" rx="10"/>
+  <text x="50%" y="20%" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">ANT-MAN</text>
+  <text x="50%" y="25%" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle">&amp; THE WASP</text>
+  <circle cx="150" cy="250" r="40" fill="#be185d" opacity="0.6"/>
+  <text x="50%" y="70%" font-family="Arial, sans-serif" font-size="14" fill="#9ca3af" text-anchor="middle">2018</text>
+</svg>

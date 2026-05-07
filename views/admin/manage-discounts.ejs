@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Discounts - CineNova Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #333;
+        }
+        .btn-add {
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-add:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background: #f8f9fa;
+            color: #333;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover {
+            background: #f8f9fa;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .badge-percentage {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .badge-fixed {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-small {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-edit {
+            background: #007bff;
+            color: white;
+        }
+        .btn-edit:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-delete:hover {
+            background: #c82333;
+            transform: translateY(-1px);
+        }
+        .no-data {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>CineNova Admin Panel</h2>
+        <p>Welcome, <%= user.name %></p>
+    </div>
+
+    <div class="container">
+        <a href="/admin/dashboard" class="back-link">← Back to Dashboard</a>
+        <div class="header">
+            <h1>Manage Discount Codes</h1>
+            <a href="/admin/add-discount" class="btn-add">+ Add New Discount</a>
+        </div>
+
+        <% if (discounts && discounts.length > 0) { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Type</th>
+                        <th>Value</th>
+                        <th>Valid Till</th>
+                        <th>Used / Limit</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% discounts.forEach(discount => { %>
+                        <tr>
+                            <td><strong><%= discount.code %></strong></td>
+                            <td>
+                                <% if (discount.discountType === 'percentage') { %>
+                                    <span class="badge badge-percentage"><%= discount.discountValue %>%</span>
+                                <% } else { %>
+                                    <span class="badge badge-fixed">₹<%= discount.discountValue %></span>
+                                <% } %>
+                            </td>
+                            <td><%= discount.discountType === 'percentage' ? 'Percentage' : 'Fixed' %></td>
+                            <td><%= new Date(discount.validTill).toLocaleDateString() %></td>
+                            <td><%= discount.usedCount %> / <%= discount.usageLimit || '∞' %></td>
+                            <td>
+                                <span class="badge <%= discount.isActive ? 'badge-active' : 'badge-inactive' %>">
+                                    <%= discount.isActive ? 'Active' : 'Inactive' %>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a href="/admin/edit-discount/<%= discount._id %>" class="btn-small btn-edit">Edit</a>
+                                    <form method="POST" action="/admin/delete-discount/<%= discount._id %>" style="display: inline;">
+                                        <button type="submit" class="btn-small btn-delete" onclick="return confirm('Are you sure?')">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <div class="no-data">
+                <p>No discount codes found. <a href="/admin/add-discount">Create one now!</a></p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation Policy - CineNova</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .policy-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .policy-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--surface-color);
+        }
+        .policy-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        .refund-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .refund-table th,
+        .refund-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .refund-table th {
+            background: var(--bg-color);
+            font-weight: 600;
+        }
+        .refund-table .refund-percentage {
+            font-weight: 600;
+            color: var(--success-color);
+        }
+        .important-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .important-note h4 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+        .important-note p {
+            color: #856404;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar flex-between">
+        <a href="/userpage" class="navbar-brand">CineNova</a>
+        <div class="navbar-menu">
+            <a href="/my-bookings" class="navbar-link">My Bookings</a>
+            <a href="/userpage" class="navbar-link">Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="container min-h-screen" style="min-height: calc(100vh - 80px); padding: 2rem 0;">
+        <div class="policy-container">
+            <h1 style="text-align: center; margin-bottom: 2rem; color: var(--text-color);">Cancellation & Refund Policy</h1>
+
+            <div class="policy-section">
+                <h3>📅 Refund Timeline</h3>
+                <p>Your refund amount depends on how many hours before the movie show time you cancel your booking:</p>
+
+                <table class="refund-table">
+                    <thead>
+                        <tr>
+                            <th>Time Before Show</th>
+                            <th>Refund Percentage</th>
+                            <th>Processing Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>72+ hours</td>
+                            <td class="refund-percentage">100%</td>
+                            <td>3-5 business days</td>
+                        </tr>
+                        <tr>
+                            <td>48-72 hours</td>
+                            <td class="refund-percentage">80%</td>
+                            <td>3-5 business days</td>
+                        </tr>
+                        <tr>
+                            <td>24-48 hours</td>
+                            <td class="refund-percentage">50%</td>
+                            <td>5-7 business days</td>
+                        </tr>
+                        <tr>
+                            <td>6-24 hours</td>
+                            <td class="refund-percentage">25%</td>
+                            <td>5-7 business days</td>
+                        </tr>
+                        <tr>
+                            <td>Less than 6 hours</td>
+                            <td class="refund-percentage">10%</td>
+                            <td>7-10 business days</td>
+                        </tr>
+                        <tr>
+                            <td>After movie starts</td>
+                            <td class="refund-percentage">0%</td>
+                            <td>No refund</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="policy-section">
+                <h3>💳 Refund Process</h3>
+                <ul style="line-height: 1.6;">
+                    <li>Refunds are processed to your original payment method</li>
+                    <li>Credit/Debit card refunds typically take 3-5 business days to appear on your statement</li>
+                    <li>UPI and digital wallet refunds are usually instant to 24 hours</li>
+                    <li>You will receive an email confirmation once your refund is processed</li>
+                    <li>Processing times may vary depending on your bank or payment provider</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h3>🎫 How to Cancel</h3>
+                <ol style="line-height: 1.6;">
+                    <li>Go to "My Bookings" from your dashboard</li>
+                    <li>Find the booking you want to cancel</li>
+                    <li>Click the "Cancel" button next to your booking</li>
+                    <li>Confirm your cancellation</li>
+                    <li>You will receive a cancellation confirmation email</li>
+                </ol>
+            </div>
+
+            <div class="policy-section">
+                <h3>⚠️ Important Notes</h3>
+                <ul style="line-height: 1.6;">
+                    <li>Cancellations can only be made before the movie show time</li>
+                    <li>Once a movie has started, no cancellations or refunds are allowed</li>
+                    <li>Discount codes cannot be reused after cancellation</li>
+                    <li>Group bookings: Individual seats cannot be cancelled separately</li>
+                    <li>For technical issues or special circumstances, contact our support team</li>
+                </ul>
+            </div>
+
+            <div class="important-note">
+                <h4>🚨 Test Mode Notice</h4>
+                <p>If you see "Test refund mode is active" in your cancellation, the refund window is shortened for verification purposes. This does not affect actual refund processing.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="/my-bookings" class="btn btn-primary">View My Bookings</a>
+                <a href="/userpage" class="btn btn-outline" style="margin-left: 1rem;">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

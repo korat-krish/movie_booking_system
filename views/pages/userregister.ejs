@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - CineNova</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar flex-between">
+        <a href="/" class="navbar-brand">CineNova</a>
+    </nav>
+    <div class="auth-wrapper">
+        <div class="auth-sidebar">
+            <div>
+                <h2>Join CineNova</h2>
+                <p>Book tickets, save your favorite seats, and skip the queue.</p>
+            </div>
+        </div>
+        <div class="auth-content">
+            <div class="w-full max-w-md card">
+                <h3 class="mb-4 text-center">Create Account</h3>
+                <form action="/register" method="POST">
+                    <div class="form-group">
+                        <label class="form-label" for="username">Full Name</label>
+                        <input type="text" id="username" name="username" class="form-input" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="useremail">Email address</label>
+                        <input type="email" id="useremail" name="useremail" class="form-input" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="userpassword">Password</label>
+                        <input type="password" id="userpassword" name="userpassword" class="form-input" required placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-4">Create Account</button>
+                </form>
+                <div class="text-center mt-4" style="font-size: 0.875rem;">
+                    Already have an account? <a href="/userloginpage" style="color: var(--accent-color); font-weight: 500;">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Cancellations - CineNova Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background: #f8f9fa;
+            color: #333;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        tr:hover {
+            background: #f8f9fa;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .badge-processed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .badge-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .select-status {
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .no-data {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>CineNova Admin Panel</h2>
+        <p>Welcome, <%= user.name %></p>
+    </div>
+
+    <div class="container">
+        <a href="/admin/dashboard" class="back-link">← Back to Dashboard</a>
+        <h1>Manage Cancellations & Refunds</h1>
+
+        <% if (cancellations && cancellations.length > 0) { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Original Amount</th>
+                        <th>Refund %</th>
+                        <th>Refund Amount</th>
+                        <th>Status</th>
+                        <th>Cancelled On</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% cancellations.forEach(cancellation => { %>
+                        <tr>
+                            <td><strong><%= cancellation.userId.username %></strong></td>
+                            <td><%= cancellation.userId.useremail %></td>
+                            <td>₹<%= cancellation.originalAmount %></td>
+                            <td><%= cancellation.refundPercentage %>%</td>
+                            <td><strong>₹<%= cancellation.refundAmount %></strong></td>
+                            <td>
+                                <span class="badge <%= cancellation.refundStatus === 'processed' ? 'badge-processed' : (cancellation.refundStatus === 'pending' ? 'badge-pending' : 'badge-rejected') %>">
+                                    <%= cancellation.refundStatus.toUpperCase() %>
+                                </span>
+                            </td>
+                            <td><%= new Date(cancellation.cancellationDate).toLocaleDateString() %></td>
+                            <td>
+                                <% if (cancellation.refundStatus === 'pending') { %>
+                                    <select class="select-status" onchange="updateRefundStatus('<%= cancellation._id %>', this.value)">
+                                        <option value="">Update Status</option>
+                                        <option value="processed">Mark Processed</option>
+                                        <option value="rejected">Reject Refund</option>
+                                    </select>
+                                <% } else { %>
+                                    <span style="color: #999;">No action</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <div class="no-data">
+                <p>No cancellations found.</p>
+            </div>
+        <% } %>
+    </div>
+
+    <script>
+        async function updateRefundStatus(cancellationId, status) {
+            if (!status) return;
+
+            try {
+                const response = await fetch(`/admin/update-refund-status/${cancellationId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ refundStatus: status })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert('Refund status updated successfully');
+                    location.reload();
+                } else {
+                    alert('Error updating status: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error updating status');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Movie - CineNova Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar flex-between">
+        <div class="navbar-brand">CineNova Admin</div>
+        <div class="navbar-menu">
+            <span class="navbar-link">Welcome, <%= user ? user.name : 'Admin' %></span>
+            <a href="/logout" class="navbar-link">Sign Out</a>
+        </div>
+    </nav>
+    <div style="display: flex; min-height: calc(100vh - 80px);">
+        <!-- Sidebar -->
+        <div style="width: 250px; border-right: 1px solid var(--border-color); background-color: var(--surface-color); padding: 2rem;">
+            <ul style="list-style: none;">
+                <li class="mb-2"><a href="/admin/dashboard" style="color: var(--text-secondary);">Dashboard</a></li>
+                <li class="mb-2"><a href="/admin/add-movie" style="font-weight: 500; color: var(--accent-color);">Add Movie</a></li>
+                <li class="mb-2"><a href="/admin/manage-movies" style="color: var(--text-secondary);">Manage Movies</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div style="flex: 1; padding: 2rem; background-color: var(--bg-color);">
+            <h2 class="mb-4">Add New Movie</h2>
+
+            <div class="card max-w-lg" style="margin: 0;">
+                <form action="/admin/add-movie" method="POST">
+                    <div class="form-group">
+                        <label class="form-label" for="title">Movie Title</label>
+                        <input type="text" id="title" name="title" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="description">Description</label>
+                        <textarea id="description" name="description" class="form-input" rows="4" required></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2">
+                        <div class="form-group">
+                            <label class="form-label" for="genre">Genre</label>
+                            <input type="text" id="genre" name="genre" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="duration">Duration (minutes)</label>
+                            <input type="number" id="duration" name="duration" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2">
+                        <div class="form-group">
+                            <label class="form-label" for="rating">Rating (e.g., PG-13)</label>
+                            <input type="text" id="rating" name="rating" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="poster">Poster URL</label>
+                            <input type="url" id="poster" name="poster" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="flex-between mt-4">
+                        <a href="/admin/dashboard" class="btn btn-outline">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Save Movie</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= movie.title %> - CineNova</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar flex-between">
+        <a href="/userpage" class="navbar-brand">CineNova</a>
+        <div class="navbar-menu">
+            <a href="/userpage" class="navbar-link">Back to Movies</a>
+        </div>
+    </nav>
+    <div class="container min-h-screen">
+        <div class="card" style="display: flex; gap: 3rem; margin-top: 2rem;">
+            <div style="flex: 1; max-width: 350px;">
+                <img src="<%= movie.poster %>" alt="<%= movie.title %>" style="width: 100%; border-radius: 8px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/400x600?text=No+Poster'">
+            </div>
+            <div style="flex: 2; padding-top: 1rem;">
+                <div class="badge mb-2"><%= movie.genre %></div>
+                <h1 style="font-size: 3rem; margin-bottom: 0.5rem;"><%= movie.title %></h1>
+                <div class="movie-meta" style="font-size: 1rem; margin-bottom: 2rem;">
+                    <span><%= movie.duration %> minutes</span>
+                    <span>•</span>
+                    <span>Rating: <%= movie.rating ? movie.rating : 'N/A' %></span>
+                </div>
+                
+                <h3 class="mb-2">Synopsis</h3>
+                <p style="font-size: 1.125rem; line-height: 1.8; margin-bottom: 3rem; max-width: 600px;">
+                    <%= movie.description || 'No description available for this movie.' %>
+                </p>
+
+                <a href="/movie/<%= movie._id %>/seats" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.125rem;">Select Seats</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies - CineNova</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar flex-between">
+        <a href="/userpage" class="navbar-brand">CineNova</a>
+        <div class="navbar-menu">
+            <span class="navbar-link" style="color: var(--text-color);">Welcome, <%= user ? user.name : 'User' %></span>
+            <a href="/my-bookings" class="navbar-link" style="background: #667eea; padding: 8px 15px; border-radius: 5px; color: white; text-decoration: none; margin-right: 10px;">My Bookings</a>
+            <a href="/logout" class="navbar-link">Sign Out</a>
+        </div>
+    </nav>
+    <div class="container min-h-screen">
+        <h2 class="mb-4">Now Showing</h2>
+        <% if (movies && movies.length > 0) { %>
+            <div class="grid grid-cols-4">
+                <% movies.forEach(movie => { %>
+                    <div class="movie-card">
+                        <img src="<%= movie.poster %>" alt="<%= movie.title %>" class="movie-poster" onerror="this.src='https://via.placeholder.com/400x600?text=No+Poster'">
+                        <div class="movie-info">
+                            <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;"><%= movie.title %></h3>
+                            <div class="movie-meta">
+                                <span><%= movie.duration %> min</span>
+                                <span>•</span>
+                                <span><%= movie.genre %></span>
+                            </div>
+                            <a href="/movie/<%= movie._id %>" class="btn btn-outline btn-block">Book Tickets</a>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div class="card text-center" style="padding: 4rem 2rem;">
+                <p style="font-size: 1.125rem;">No movies are currently showing. Check back later!</p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

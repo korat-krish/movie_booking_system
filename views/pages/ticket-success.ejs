@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - CineNova</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .ticket {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .ticket-header {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .ticket-body {
+            padding: 2rem;
+            border-bottom: 2px dashed var(--border-color);
+        }
+        .ticket-footer {
+            padding: 2rem;
+            text-align: center;
+            background-color: var(--surface-color);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar flex-between">
+        <a href="/userpage" class="navbar-brand">CineNova</a>
+        <div class="navbar-menu">
+            <a href="/userpage" class="navbar-link">Back to Home</a>
+        </div>
+    </nav>
+    <div class="container min-h-screen flex-center" style="min-height: calc(100vh - 80px);">
+        <div class="w-full">
+            <div class="text-center mb-4">
+                <div style="width: 64px; height: 64px; background-color: var(--success-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem auto;">
+                    ✓
+                </div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your ticket has been sent to your email.</p>
+            </div>
+
+            <div class="ticket">
+                <div class="ticket-header">
+                    <h3 style="margin-bottom: 0; color: white;"><%= movie.title %></h3>
+                </div>
+                <div class="ticket-body">
+                    <div class="mb-4">
+                        <p style="font-size: 0.875rem; margin-bottom: 0.25rem;">Booking ID</p>
+                        <p style="font-weight: 600; color: var(--text-color); font-family: monospace; font-size: 1.125rem;">#CN-<%= booking._id %></p>
+                    </div>
+                    <div class="grid grid-cols-2" style="gap: 1rem;">
+                        <div>
+                            <p style="font-size: 0.875rem; margin-bottom: 0.25rem;">Seats</p>
+                            <p style="font-weight: 600; color: var(--text-color);"><%= seats %></p>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.875rem; margin-bottom: 0.25rem;">Amount</p>
+                            <p style="font-weight: 600; color: var(--text-color);">₹<%= booking.finalAmount %></p>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.875rem; margin-bottom: 0.25rem;">Format</p>
+                            <p style="font-weight: 600; color: var(--text-color);">Standard 2D</p>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.875rem; margin-bottom: 0.25rem;">Admit</p>
+                            <p style="font-weight: 600; color: var(--text-color);"><%= seats.split(',').length %> Person(s)</p>
+                        </div>
+                    </div>
+                    <% if (booking.discountApplied > 0) { %>
+                        <div style="margin-top: 1rem; padding: 1rem; background: #e8f5e9; border-radius: 8px; border: 1px solid #c8e6c9;">
+                            <p style="margin: 0 0 0.25rem 0; font-size: 0.875rem; color: #2e7d32;">Discount applied</p>
+                            <p style="margin: 0; font-weight: 700; color: #2e7d32;">₹<%= booking.discountApplied %> off</p>
+                        </div>
+                    <% } %>
+                </div>
+                <div class="ticket-footer">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=CN-<%= booking._id %>-<%= movie._id %>-<%= seats %>" alt="QR Code" style="width: 120px; margin-bottom: 1rem;">
+                    <p style="font-size: 0.75rem; margin-bottom: 0;">Show this QR code at the cinema entrance</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="/userpage" class="btn btn-outline">Go to Homepage</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

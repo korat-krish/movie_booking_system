@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - CineNova</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .no-bookings {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+        }
+        .booking-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .booking-info h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .booking-details {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .booking-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .booking-amount {
+            text-align: right;
+        }
+        .booking-amount h4 {
+            color: #667eea;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .btn-cancel {
+            background: #ff6b6b;
+            color: white;
+        }
+        .btn-cancel:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        .btn-cancel:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-details {
+            background: #667eea;
+            color: white;
+        }
+        .btn-details:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/userpage" class="back-link">← Back to Home</a>
+        <h1>🎬 My Bookings</h1>
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <a href="/cancellation-policy" style="color: var(--accent-color); text-decoration: underline;">View Cancellation Policy</a>
+        </div>
+
+        <% if (bookings && bookings.length > 0) { %>
+            <% bookings.forEach(booking => { %>
+                <div class="booking-card">
+                    <div class="booking-info">
+                        <h3><%= booking.movieId.title %></h3>
+                        <div class="booking-details">
+                            <strong>Booking ID:</strong> <%= booking._id %>
+                        </div>
+                        <div class="booking-details">
+                            <strong>Seats:</strong> <%= booking.seats %>
+                        </div>
+                        <div class="booking-details">
+                            <strong>Booked on:</strong> <%= new Date(booking.bookingDate).toLocaleDateString() %>
+                        </div>
+                        <div class="booking-details">
+                            <strong>Discount Applied:</strong> ₹<%= booking.discountApplied || 0 %>
+                        </div>
+                        <span class="booking-status <%= booking.status === 'confirmed' ? 'status-confirmed' : 'status-cancelled' %>">
+                            <%= booking.status.toUpperCase() %>
+                        </span>
+                    </div>
+                    <div class="booking-amount">
+                        <h4>₹<%= booking.finalAmount %></h4>
+                        <div class="btn-group">
+                            <% if (booking.status === 'confirmed') { %>
+                                <form method="POST" action="/cancel-booking/<%= booking._id %>" style="display: inline;">
+                                    <input type="hidden" name="cancellationReason" value="">
+                                    <button type="submit" class="btn btn-cancel" onclick="return confirm('Are you sure you want to cancel this booking?')">Cancel</button>
+                                </form>
+                            <% } else { %>
+                                <button class="btn btn-cancel" disabled>Cancelled</button>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <div class="no-bookings">
+                <p>No bookings found. <a href="/userpage">Book a movie now!</a></p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

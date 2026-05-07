@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings - CineNova Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background: #f8f9fa;
+            color: #333;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        tr:hover {
+            background: #f8f9fa;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .btn-view {
+            padding: 6px 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-view:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+        .no-data {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>CineNova Admin Panel</h2>
+        <p>Welcome, <%= user.name %></p>
+    </div>
+
+    <div class="container">
+        <a href="/admin/dashboard" class="back-link">← Back to Dashboard</a>
+        <h1>All Bookings</h1>
+
+        <% if (bookings && bookings.length > 0) { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Movie</th>
+                        <th>Seats</th>
+                        <th>Amount</th>
+                        <th>Discount</th>
+                        <th>Final</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% bookings.forEach(booking => { %>
+                        <tr>
+                            <td><strong><%= booking.userId.username %></strong></td>
+                            <td><%= booking.userId.useremail %></td>
+                            <td><%= booking.movieId.title %></td>
+                            <td><%= booking.seats %></td>
+                            <td>₹<%= booking.totalAmount %></td>
+                            <td>₹<%= booking.discountApplied || 0 %></td>
+                            <td><strong>₹<%= booking.finalAmount %></strong></td>
+                            <td>
+                                <span class="badge <%= booking.status === 'confirmed' ? 'badge-confirmed' : 'badge-cancelled' %>">
+                                    <%= booking.status.toUpperCase() %>
+                                </span>
+                            </td>
+                            <td><%= new Date(booking.bookingDate).toLocaleDateString() %></td>
+                            <td>
+                                <a href="/admin/booking/<%= booking._id %>" class="btn-view">View</a>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <div class="no-data">
+                <p>No bookings found.</p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
